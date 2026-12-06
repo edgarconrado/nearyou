@@ -166,7 +166,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
                     },
                 ]}
             >
-                <Text style={styles.version}>Version 2.1.0</Text>
+                <Text style={styles.version}>Version 2.1.1</Text>
             </Animated.View>
         </View>
     );

@@ -2,7 +2,7 @@
   "expo": {
     "name": "nearyou",
     "slug": "nearyou",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "nearyou",
@@ -80,7 +80,17 @@
       "./plugins/withGoogleSignInPods.js",
       "expo-font",
       "expo-image",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": false,
+            "enableShrinkResourcesInReleaseBuilds": false,
+            "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class androidx.work.** { *; }\n-keep class androidx.room.** { *; }\n-dontwarn androidx.room.**\n-dontwarn androidx.work.**"
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

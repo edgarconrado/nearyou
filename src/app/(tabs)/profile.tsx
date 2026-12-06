@@ -101,7 +101,7 @@ function GuestProfile() {
         />
       </View>
 
-      <Text style={styles.version}>{t('profile.version')} 2.1.0</Text>
+      <Text style={styles.version}>{t('profile.version')} 2.1.1</Text>
     </ScrollView>
   );
 }
@@ -415,7 +415,7 @@ export default function ProfileScreen() {
           />
         </View>
 
-        <Text style={styles.version}>{t('profile.version')} 2.1.0</Text>
+        <Text style={styles.version}>{t('profile.version')} 2.1.1</Text>
       </ScrollView>
     </View>
   );
