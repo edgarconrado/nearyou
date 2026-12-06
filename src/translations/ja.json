@@ -412,5 +412,23 @@
     "send": "送信",
     "close": "閉じる",
     "ok": "OK"
+  },
+  "assistant": {
+    "name": "Chicho",
+    "open": "アシスタントを開く",
+    "close": "アシスタントを閉じる",
+    "next": "次へ",
+    "viewPlace": "場所を見る",
+    "allow": "位置情報をオンにする",
+    "nearest": "こんにちは！いちばん近いのは {{name}}、{{distance}}の距離です。",
+    "mealMorning": "おはようございます。朝食はいかが？営業中の {{name}} がおすすめです。",
+    "mealNoon": "そろそろお昼です。営業中の {{name}} はいかがですか。",
+    "mealEvening": "夕食はいかがですか？{{name}} は今営業中です。",
+    "lateNight": "遅い時間ですね。休める場所をお探しなら {{name}} をどうぞ。",
+    "offer": "{{zone}} のお得情報！{{name}}：{{offer}}。",
+    "openNow": "{{name}} は今営業中です。",
+    "attraction": "{{zone}} を散策するなら {{name}} は外せません。",
+    "topRated": "訪れた人におすすめの {{name}}：{{count}}件のレビューで {{rating}} ★。",
+    "enableLocation": "位置情報をオンにすると、近くのおすすめをお伝えします。"
   }
 }

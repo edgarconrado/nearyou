@@ -412,5 +412,23 @@
     "send": "Enviar",
     "close": "Fechar",
     "ok": "OK"
+  },
+  "assistant": {
+    "name": "Chicho",
+    "open": "Abrir assistente",
+    "close": "Fechar assistente",
+    "next": "Próxima",
+    "viewPlace": "Ver lugar",
+    "allow": "Ativar localização",
+    "nearest": "Olá! O lugar mais perto de você é {{name}}, a {{distance}}.",
+    "mealMorning": "Bom dia. Que tal um café da manhã? Experimente {{name}}, está aberto.",
+    "mealNoon": "Está chegando a hora do almoço. {{name}} está aberto e pode agradar você.",
+    "mealEvening": "Que tal um jantar? {{name}} está aberto agora.",
+    "lateNight": "Já é tarde. Se precisa descansar, veja {{name}}.",
+    "offer": "Oferta em {{zone}}! {{name}}: {{offer}}.",
+    "openNow": "{{name}} está aberto agora mesmo.",
+    "attraction": "Para passear por {{zone}}, não perca {{name}}.",
+    "topRated": "Os visitantes recomendam {{name}}: {{rating}} ★ em {{count}} avaliações.",
+    "enableLocation": "Ative sua localização e eu digo o que há perto de você."
   }
 }

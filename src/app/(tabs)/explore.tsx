@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ZoneAssistant } from '@/components/assistant/ZoneAssistant';
 import { BusinessList } from '@/components/explore/BusinessList';
 import { EmptyState } from '@/components/explore/EmptyState';
 import { ExploreHeader } from '@/components/explore/ExploreHeader';
@@ -176,7 +177,7 @@ export default function ExploreScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <StatusBar barStyle="dark-content" backgroundColor={palette.white} />
+      <StatusBar barStyle="dark-content" />
 
       <ExploreHeader
         zoneName={zoneName as string}
@@ -191,7 +192,11 @@ export default function ExploreScreen() {
         onClear={() => setSearchQuery('')}
       />
 
-      <ScrollView style={styles.mainContent} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.mainContent}
+        contentContainerStyle={zoneId ? styles.contentWithAssistant : undefined}
+        showsVerticalScrollIndicator={false}
+      >
         <FloatingLocationBadge businessCount={filteredAndSortedBusinesses.length} />
 
         <OffersSection
@@ -235,6 +240,17 @@ export default function ExploreScreen() {
         </View>
       </ScrollView>
 
+      {/* Asistente animado: sin zona los hooks traerían todo el catálogo, así que solo con zona */}
+      {zoneId && (
+        <ZoneAssistant
+          zoneId={zoneId}
+          zoneName={zoneName}
+          onOpenBusiness={(businessId, businessName) =>
+            router.push({ pathname: '/detail', params: { businessId, businessName } })
+          }
+        />
+      )}
+
       {/* Modal de información de la zona */}
       <ZoneInfoModal
         visible={showZoneInfoModal}
@@ -268,6 +284,10 @@ const styles = StyleSheet.create({
   },
   mainContent: {
     flex: 1,
+  },
+  // Aire al final de la lista para que el asistente flotante no tape la última tarjeta
+  contentWithAssistant: {
+    paddingBottom: 96,
   },
   resultsCount: {
     ...type.small,

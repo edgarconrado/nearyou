@@ -412,5 +412,23 @@
     "send": "보내기",
     "close": "닫기",
     "ok": "확인"
+  },
+  "assistant": {
+    "name": "Chicho",
+    "open": "도우미 열기",
+    "close": "도우미 닫기",
+    "next": "다음",
+    "viewPlace": "장소 보기",
+    "allow": "위치 켜기",
+    "nearest": "안녕하세요! 가장 가까운 곳은 {{name}}, {{distance}} 거리예요.",
+    "mealMorning": "좋은 아침이에요. 아침 드실래요? 영업 중인 {{name}} 어때요?",
+    "mealNoon": "곧 점심시간이에요. {{name}}이(가) 영업 중이니 한번 가 보세요.",
+    "mealEvening": "저녁은 어떠세요? {{name}}이(가) 지금 영업 중이에요.",
+    "lateNight": "늦었네요. 쉴 곳이 필요하다면 {{name}}을(를) 살펴보세요.",
+    "offer": "{{zone}} 특가! {{name}}: {{offer}}.",
+    "openNow": "{{name}}이(가) 지금 영업 중이에요.",
+    "attraction": "{{zone}}을(를) 산책한다면 {{name}}을(를) 놓치지 마세요.",
+    "topRated": "방문객이 추천하는 {{name}}: 리뷰 {{count}}개, {{rating}} ★.",
+    "enableLocation": "위치를 켜면 주변에 뭐가 있는지 알려 드릴게요."
   }
 }

@@ -86,7 +86,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
 
     return (
         <View style={styles.container}>
-            <StatusBar barStyle="light-content" backgroundColor="#667eea" />
+            <StatusBar barStyle="light-content" />
 
             {/* Círculos decorativos de fondo */}
             <Animated.View

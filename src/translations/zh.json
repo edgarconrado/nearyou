@@ -412,5 +412,23 @@
     "send": "发送",
     "close": "关闭",
     "ok": "确定"
+  },
+  "assistant": {
+    "name": "Chicho",
+    "open": "打开助手",
+    "close": "关闭助手",
+    "next": "下一条",
+    "viewPlace": "查看地点",
+    "allow": "开启定位",
+    "nearest": "你好！离你最近的是 {{name}}，距离 {{distance}}。",
+    "mealMorning": "早上好。吃早餐吗？试试 {{name}}，现在营业中。",
+    "mealNoon": "快到午饭时间了。{{name}} 正在营业，你可能会喜欢。",
+    "mealEvening": "晚餐吃什么？{{name}} 现在营业中。",
+    "lateNight": "时间不早了。如果需要休息，可以看看 {{name}}。",
+    "offer": "{{zone}} 有优惠！{{name}}：{{offer}}。",
+    "openNow": "{{name}} 现在正在营业。",
+    "attraction": "想在 {{zone}} 逛逛，别错过 {{name}}。",
+    "topRated": "游客推荐 {{name}}：{{count}} 条评价，{{rating}} ★。",
+    "enableLocation": "开启定位，我就能告诉你附近有什么。"
   }
 }

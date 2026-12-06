@@ -412,5 +412,23 @@
     "send": "Senden",
     "close": "Schließen",
     "ok": "OK"
+  },
+  "assistant": {
+    "name": "Chicho",
+    "open": "Assistent öffnen",
+    "close": "Assistent schließen",
+    "next": "Weiter",
+    "viewPlace": "Ort ansehen",
+    "allow": "Standort aktivieren",
+    "nearest": "Hallo! Am nächsten bei dir ist {{name}}, {{distance}} entfernt.",
+    "mealMorning": "Guten Morgen. Frühstück? Probier {{name}}, es hat geöffnet.",
+    "mealNoon": "Bald ist Mittagszeit. {{name}} hat geöffnet und könnte dir gefallen.",
+    "mealEvening": "Wie wäre es mit Abendessen? {{name}} hat gerade geöffnet.",
+    "lateNight": "Es ist spät. Wenn du einen Ort zum Ausruhen suchst, schau dir {{name}} an.",
+    "offer": "Angebot in {{zone}}! {{name}}: {{offer}}.",
+    "openNow": "{{name}} hat gerade geöffnet.",
+    "attraction": "Für einen Spaziergang durch {{zone}} solltest du {{name}} nicht verpassen.",
+    "topRated": "Besucher empfehlen {{name}}: {{rating}} ★ aus {{count}} Bewertungen.",
+    "enableLocation": "Aktiviere deinen Standort und ich sage dir, was in deiner Nähe ist."
   }
 }

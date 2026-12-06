@@ -412,5 +412,23 @@
     "send": "Send",
     "close": "Close",
     "ok": "OK"
+  },
+  "assistant": {
+    "name": "Chicho",
+    "open": "Open assistant",
+    "close": "Close assistant",
+    "next": "Next",
+    "viewPlace": "View place",
+    "allow": "Turn on location",
+    "nearest": "Hi! The closest place to you is {{name}}, {{distance}} away.",
+    "mealMorning": "Good morning. Breakfast? Try {{name}}, it is open.",
+    "mealNoon": "Lunch time is near. {{name}} is open and you might like it.",
+    "mealEvening": "How about dinner? {{name}} is open right now.",
+    "lateNight": "It is getting late. If you need a place to rest, check out {{name}}.",
+    "offer": "Deal in {{zone}}! {{name}}: {{offer}}.",
+    "openNow": "{{name}} is open right now.",
+    "attraction": "For a stroll around {{zone}}, do not miss {{name}}.",
+    "topRated": "Visitors recommend {{name}}: {{rating}} ★ from {{count}} reviews.",
+    "enableLocation": "Turn on your location and I will tell you what is near you."
   }
 }
