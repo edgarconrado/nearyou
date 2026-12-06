@@ -3,11 +3,13 @@
  * Dirección visual: minimalismo tipo Airbnb.
  *
  * Reglas del sistema:
- *  1. El fondo siempre es blanco. El color vive en las fotos, no en la UI.
+ *  1. Las pantallas usan `canvas` (lavanda suave); las tarjetas y barras, blanco.
  *  2. Solo dos colores de texto: ink (#222222) y muted (#717171).
- *  3. Separación por hairlines (1px #DDDDDD), no por tarjetas con sombra.
- *  4. El acento (#FF385C) se usa con restricción: acciones primarias y favoritos.
- *  5. Los radios son generosos (12/16) y las fotos siempre 12.
+ *  3. Separación por hairlines (1px), no por tarjetas con sombra.
+ *  4. El color de marca (violeta → fucsia) va en cabeceras, acciones primarias y favoritos.
+ *  5. Para variedad, `tones` ofrece 6 colores (violeta, fucsia, índigo, orquídea, turquesa, ámbar),
+ *     cada uno con su versión suave para fondos. La base es morada.
+ *  6. Los radios son generosos (12/16) y las fotos siempre 12.
  */
 
 import { Platform, StyleSheet } from 'react-native';
@@ -24,9 +26,13 @@ export const palette = {
   skeleton: '#EFEFEF',     // Placeholder de imágenes
 
   // Acento — usar con restricción
-  accent: '#FF385C',
-  accentDark: '#E31C5F',
-  accentSoft: '#FFF0F3',
+  accent: '#7C3AED',
+  accentDark: '#6D28D9',
+  accentSoft: '#EDE4FF',
+
+  // Fondo de pantallas: lavanda suave en vez de blanco puro
+  canvas: '#F7F3FF',
+  canvasDeep: '#E9DFFF',
 
   // Semánticos
   success: '#008A05',
@@ -36,6 +42,35 @@ export const palette = {
   scrim: 'rgba(0, 0, 0, 0.18)',
   scrimStrong: 'rgba(0, 0, 0, 0.45)',
 } as const;
+
+/**
+ * Colores de variedad. `solid` para iconos/rellenos activos, `soft` para
+ * fondos de chips, iconos y tarjetas, `ink` para texto sobre `soft`.
+ */
+export const tones = {
+  brand: { solid: '#7C3AED', soft: '#EDE4FF', ink: '#5B21B6' },
+  fuchsia: { solid: '#C026D3', soft: '#FAE6FD', ink: '#86198F' },
+  indigo: { solid: '#5B6CF0', soft: '#E4E7FF', ink: '#3B47B5' },
+  orchid: { solid: '#A78BFA', soft: '#F0EBFF', ink: '#6D4FD1' },
+  teal: { solid: '#14B8A6', soft: '#D7F5F0', ink: '#0B7C6E' },
+  sun: { solid: '#F5A524', soft: '#FFF0D2', ink: '#8A5A00' },
+} as const;
+
+export type ToneName = keyof typeof tones;
+
+const toneOrder: ToneName[] = ['brand', 'fuchsia', 'indigo', 'teal', 'orchid', 'sun'];
+
+/** Tono estable para el elemento `index` de una lista (cicla los 6 colores). */
+export function toneAt(index: number) {
+  return tones[toneOrder[Math.abs(index) % toneOrder.length]];
+}
+
+/** Degradados de marca (para LinearGradient). */
+export const gradients = {
+  sunset: ['#7C3AED', '#C026D3'] as const,
+  ocean: ['#5B6CF0', '#7C3AED'] as const,
+  sunrise: ['#C026D3', '#F472B6'] as const,
+};
 
 export const spacing = {
   xs: 4,
@@ -174,4 +209,4 @@ export const layout = {
   tabBarHeight: 58,
 };
 
-export default { palette, spacing, radius, type, elevation, layout, hairline };
+export default { palette, tones, toneAt, gradients, spacing, radius, type, elevation, layout, hairline };

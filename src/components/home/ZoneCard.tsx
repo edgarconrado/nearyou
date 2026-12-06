@@ -1,4 +1,4 @@
-import { palette, radius, spacing, type } from '@/constants/design';
+import { palette, radius, spacing, toneAt, type } from '@/constants/design';
 import type { Zone } from '@/services/zones.service';
 import { Image } from 'expo-image';
 import React from 'react';
@@ -18,7 +18,9 @@ type Props = {
  * Tarjeta de zona: foto cuadrada con esquinas redondeadas y el texto FUERA
  * de la imagen. Sin overlay oscuro, sin sombra — así se lee el color de la foto.
  */
-export function ZoneCard({ zone, onPress }: Props) {
+export function ZoneCard({ zone, index, onPress }: Props) {
+  const tone = toneAt(index);
+
   return (
     <Pressable
       onPress={() => onPress(zone)}
@@ -35,16 +37,19 @@ export function ZoneCard({ zone, onPress }: Props) {
             transition={180}
           />
         ) : (
-          <View style={styles.placeholder} />
+          <View style={[styles.placeholder, { backgroundColor: tone.soft }]} />
         )}
       </View>
 
       <Text style={styles.name} numberOfLines={1}>
         {zone.name}
       </Text>
-      <Text style={styles.state} numberOfLines={1}>
-        {zone.state}
-      </Text>
+      <View style={[styles.chip, { backgroundColor: tone.soft }]}>
+        <View style={[styles.dot, { backgroundColor: tone.solid }]} />
+        <Text style={[styles.state, { color: tone.ink }]} numberOfLines={1}>
+          {zone.state}
+        </Text>
+      </View>
     </Pressable>
   );
 }
@@ -76,8 +81,24 @@ const styles = StyleSheet.create({
     ...type.smallStrong,
     fontSize: 15,
   },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 6,
+    marginTop: 4,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 3,
+    borderRadius: radius.pill,
+    maxWidth: '100%',
+  },
+  dot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
   state: {
-    ...type.small,
-    fontSize: 14,
+    ...type.captionStrong,
+    flexShrink: 1,
   },
 });

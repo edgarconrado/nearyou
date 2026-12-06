@@ -54,7 +54,7 @@ function InitialLayout() {
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: palette.white },
+            contentStyle: { backgroundColor: palette.canvas },
           }}
         >
           <Stack.Screen name="(tabs)" />

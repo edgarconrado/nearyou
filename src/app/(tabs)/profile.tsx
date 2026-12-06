@@ -1,5 +1,5 @@
 import { MenuRow } from '@/components/profile/MenuRow';
-import { hairline, palette, radius, spacing, type } from '@/constants/design';
+import { gradients, hairline, palette, radius, spacing, tones, type } from '@/constants/design';
 import { useAuth, useUser } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFavorites } from '@/hooks/use-favorites';
@@ -13,6 +13,7 @@ import {
 } from '@/services/account.service';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
@@ -57,7 +58,7 @@ function GuestProfile() {
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.guestHeader}>
-        <View style={[styles.avatar, styles.avatarFallback]}>
+        <View style={[styles.avatar, styles.avatarFallback, { backgroundColor: tones.teal.solid }]}>
           <Ionicons name="person-outline" size={40} color={palette.white} />
         </View>
 
@@ -100,7 +101,7 @@ function GuestProfile() {
         />
       </View>
 
-      <Text style={styles.version}>{t('profile.version')} 1.1.3r1</Text>
+      <Text style={styles.version}>{t('profile.version')} 2.1.0</Text>
     </ScrollView>
   );
 }
@@ -229,7 +230,7 @@ export default function ProfileScreen() {
   if (loading && !profile) {
     return (
       <View style={[styles.screen, styles.center]}>
-        <ActivityIndicator color={palette.ink} />
+        <ActivityIndicator color={palette.accent} />
       </View>
     );
   }
@@ -251,10 +252,22 @@ export default function ProfileScreen() {
 
   const showActivity = settings?.show_activity ?? true;
 
-  const stat = (value: number, label: string, onPress: () => void) => (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.stat, pressed && styles.statPressed]}>
-      <Text style={styles.statValue}>{value}</Text>
-      <Text style={styles.statLabel}>{label}</Text>
+  const stat = (
+    value: number,
+    label: string,
+    tone: { solid: string; soft: string; ink: string },
+    onPress: () => void
+  ) => (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.stat,
+        { backgroundColor: tone.soft },
+        pressed && styles.statPressed,
+      ]}
+    >
+      <Text style={[styles.statValue, { color: tone.ink }]}>{value}</Text>
+      <Text style={[styles.statLabel, { color: tone.ink }]}>{label}</Text>
     </Pressable>
   );
 
@@ -267,6 +280,13 @@ export default function ProfileScreen() {
           { paddingTop: insets.top + spacing.lg, paddingBottom: spacing.xxxl },
         ]}
       >
+        <LinearGradient
+          colors={gradients.sunset}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.banner, { height: insets.top + spacing.lg + 48 }]}
+        />
+
         {deletionStatus?.pending && (
           <View style={styles.deletionNotice}>
             <Ionicons name="warning-outline" size={20} color={palette.danger} />
@@ -310,11 +330,9 @@ export default function ProfileScreen() {
 
         {showActivity ? (
           <View style={styles.stats}>
-            {stat(favorites.length, t('profile.favorites'), () => router.push('/my-favorites'))}
-            <View style={styles.statDivider} />
-            {stat(stats?.reviews ?? 0, t('profile.reviews'), () => router.push('/my-reviews'))}
-            <View style={styles.statDivider} />
-            {stat(stats?.visits ?? 0, t('profile.visits'), () => router.push('/my-visits'))}
+            {stat(favorites.length, t('profile.favorites'), tones.brand, () => router.push('/my-favorites'))}
+            {stat(stats?.reviews ?? 0, t('profile.reviews'), tones.sun, () => router.push('/my-reviews'))}
+            {stat(stats?.visits ?? 0, t('profile.visits'), tones.teal, () => router.push('/my-visits'))}
           </View>
         ) : (
           <View style={styles.hiddenNotice}>
@@ -397,18 +415,26 @@ export default function ProfileScreen() {
           />
         </View>
 
-        <Text style={styles.version}>{t('profile.version')} 1.1.3r1</Text>
+        <Text style={styles.version}>{t('profile.version')} 2.1.0</Text>
       </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: palette.white },
+  screen: { flex: 1, backgroundColor: palette.canvas },
   center: { alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   scroll: { paddingHorizontal: spacing.lg },
 
   header: { alignItems: 'center', paddingBottom: spacing.xl },
+  banner: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    borderBottomLeftRadius: radius.xl * 1.5,
+    borderBottomRightRadius: radius.xl * 1.5,
+  },
   guestHeader: { alignItems: 'center', paddingBottom: spacing.xxl },
   guestBody: {
     ...type.body,
@@ -417,13 +443,18 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
     paddingHorizontal: spacing.lg,
   },
-  avatarWrap: { marginBottom: spacing.lg },
+  avatarWrap: {
+    marginBottom: spacing.lg,
+    borderWidth: 4,
+    borderColor: palette.white,
+    borderRadius: 52,
+    backgroundColor: palette.white,
+  },
   avatar: { width: 96, height: 96, borderRadius: 48, backgroundColor: palette.skeleton },
   avatarFallback: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: palette.ink,
-    marginBottom: spacing.lg,
+    backgroundColor: tones.teal.solid,
   },
   initials: { ...type.heading, color: palette.white },
   name: { ...type.title, textAlign: 'center' },
@@ -433,8 +464,8 @@ const styles = StyleSheet.create({
     marginTop: spacing.xl,
     height: 48,
     paddingHorizontal: spacing.xxl,
-    borderRadius: radius.sm,
-    backgroundColor: palette.ink,
+    borderRadius: radius.pill,
+    backgroundColor: palette.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -445,29 +476,31 @@ const styles = StyleSheet.create({
     marginTop: spacing.lg,
     height: 44,
     paddingHorizontal: spacing.xl,
-    borderRadius: radius.sm,
-    borderWidth: 1,
-    borderColor: palette.ink,
+    borderRadius: radius.pill,
+    borderWidth: 1.5,
+    borderColor: palette.accent,
+    backgroundColor: palette.white,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  outlinePressed: { backgroundColor: palette.surface },
-  outlineText: { ...type.smallStrong, fontSize: 15 },
+  outlinePressed: { backgroundColor: tones.brand.soft },
+  outlineText: { ...type.smallStrong, fontSize: 15, color: tones.brand.ink },
 
   stats: {
     flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: hairline,
-    borderColor: palette.border,
-    borderRadius: radius.md,
-    paddingVertical: spacing.lg,
+    gap: spacing.sm,
     marginBottom: spacing.xl,
   },
-  stat: { flex: 1, alignItems: 'center', gap: 2 },
+  stat: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 2,
+    paddingVertical: spacing.lg,
+    borderRadius: radius.lg,
+  },
   statPressed: { opacity: 0.55 },
-  statDivider: { width: hairline, height: 32, backgroundColor: palette.border },
   statValue: { ...type.heading },
-  statLabel: { ...type.caption },
+  statLabel: { ...type.captionStrong },
 
   hiddenNotice: {
     flexDirection: 'row',
@@ -490,6 +523,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.danger,
     borderRadius: radius.md,
+    backgroundColor: palette.white,
   },
   deletionTextWrap: { flex: 1, gap: 2 },
   deletionTitle: { ...type.smallStrong, color: palette.danger },

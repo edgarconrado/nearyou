@@ -8,7 +8,7 @@ import React from 'react';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const APP_VERSION = '1.1.3r1';
+const APP_VERSION = '2.1.0';
 
 /**
  * Acerca de.
@@ -100,7 +100,7 @@ export default function AboutScreen() {
 }
 
 const styles = StyleSheet.create({
-    screen: { flex: 1, backgroundColor: palette.white },
+    screen: { flex: 1, backgroundColor: palette.canvas },
     header: {
         flexDirection: 'row',
         alignItems: 'center',

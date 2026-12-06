@@ -64,7 +64,7 @@ export default function HomeScreen() {
 
                 {loading && zones.length === 0 ? (
                     <View style={styles.state}>
-                        <ActivityIndicator color={palette.ink} />
+                        <ActivityIndicator color={palette.accent} />
                     </View>
                 ) : error ? (
                     <View style={styles.state}>
@@ -93,7 +93,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
-        backgroundColor: palette.white,
+        backgroundColor: palette.canvas,
     },
     scroll: {
         flexGrow: 1,
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
         height: 48,
         paddingHorizontal: spacing.xl,
         borderRadius: radius.sm,
-        backgroundColor: palette.ink,
+        backgroundColor: palette.accent,
         alignItems: 'center',
         justifyContent: 'center',
     },

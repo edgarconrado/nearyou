@@ -24,6 +24,12 @@ export interface ReviewWithBusiness extends Review {
   } | null;
 }
 
+/** Calificación que dio el usuario + categoría del negocio: señal de gustos. */
+export interface UserRating {
+  rating: number;
+  business: { id: string; category_id: string | null } | null;
+}
+
 export class ReviewsService {
   /**
    * Obtener todas las reseñas visibles
@@ -142,6 +148,25 @@ export class ReviewsService {
       if (error) throw error;
 
       return { data: data as ReviewWithBusiness[], error: null };
+    } catch (error) {
+      return { data: null, error: error as Error };
+    }
+  }
+
+  /**
+   * Calificaciones del usuario con la categoría de cada negocio.
+   * Solo trae lo mínimo: se usa para aprender sus gustos, no para mostrar reseñas.
+   */
+  static async getUserRatings(userId: string): Promise<{ data: UserRating[] | null; error: Error | null }> {
+    try {
+      const { data, error } = await supabase
+        .from('reviews')
+        .select('rating, business:businesses(id, category_id)')
+        .eq('user_id', userId);
+
+      if (error) throw error;
+
+      return { data: data as unknown as UserRating[], error: null };
     } catch (error) {
       return { data: null, error: error as Error };
     }

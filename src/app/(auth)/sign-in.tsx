@@ -144,7 +144,7 @@ export default function SignIn() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: palette.white },
+  screen: { flex: 1, backgroundColor: palette.canvas },
   close: { position: 'absolute', top: 0, left: spacing.lg, zIndex: 10, padding: spacing.md },
   hero: {
     flex: 1,

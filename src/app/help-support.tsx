@@ -146,7 +146,7 @@ export default function HelpSupportScreen() {
 }
 
 const styles = StyleSheet.create({
-    screen: { flex: 1, backgroundColor: palette.white },
+    screen: { flex: 1, backgroundColor: palette.canvas },
     header: {
         flexDirection: 'row',
         alignItems: 'center',

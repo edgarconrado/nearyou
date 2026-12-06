@@ -138,11 +138,11 @@ export const FloatingLocationBadge: React.FC<FloatingLocationBadgeProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    position: 'absolute',
-    top: 16,
-    left: 16,
-    right: 16,
-    zIndex: 10,
+    // En flujo normal (antes era absolute y tapaba el primer elemento del
+    // scroll, p. ej. el botón de información de la zona).
+    marginTop: 16,
+    marginHorizontal: 16,
+    marginBottom: 4,
     borderRadius: radius.pill,
     backgroundColor: palette.white,
     borderWidth: hairline,

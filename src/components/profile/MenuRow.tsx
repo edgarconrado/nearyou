@@ -1,8 +1,8 @@
 // components/profile/MenuRow.tsx
-import { hairline, palette, spacing, type } from '@/constants/design';
+import { hairline, palette, radius, spacing, tones, type, type ToneName } from '@/constants/design';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 type Props = {
     icon: React.ComponentProps<typeof Ionicons>['name'];
@@ -14,11 +14,29 @@ type Props = {
     destructive?: boolean;
     /** Última fila de un grupo: sin línea inferior. */
     last?: boolean;
+    /** Color del cuadrito del icono. Si se omite se deduce del icono. */
+    tone?: ToneName;
 };
 
+const ICON_TONES: Array<[string, ToneName]> = [
+    ['heart', 'brand'],
+    ['star', 'sun'],
+    ['location', 'teal'],
+    ['lock', 'indigo'],
+    ['language', 'fuchsia'],
+    ['help', 'orchid'],
+    ['information', 'indigo'],
+    ['notifications', 'sun'],
+    ['log-out', 'fuchsia'],
+];
+
+function toneForIcon(icon: string): ToneName {
+    return ICON_TONES.find(([key]) => icon.startsWith(key))?.[1] ?? 'teal';
+}
+
 /**
- * Fila de menú al estilo Airbnb: icono fino a la izquierda, etiqueta,
- * chevron, y una hairline como separador. Sin cuadritos de color de fondo.
+ * Fila de menú: icono dentro de un cuadrito de color suave, etiqueta,
+ * chevron, y una hairline como separador.
  */
 export function MenuRow({
     icon,
@@ -27,8 +45,11 @@ export function MenuRow({
     onPress,
     destructive = false,
     last = false,
+    tone,
 }: Props) {
-    const tint = destructive ? palette.danger : palette.ink;
+    const colors = destructive
+        ? { solid: palette.danger, soft: '#FDE8E3' }
+        : tones[tone ?? toneForIcon(icon)];
 
     return (
         <Pressable
@@ -41,7 +62,9 @@ export function MenuRow({
                 pressed && styles.pressed,
             ]}
         >
-            <Ionicons name={icon} size={22} color={tint} style={styles.icon} />
+            <View style={[styles.iconBox, { backgroundColor: colors.soft }]}>
+                <Ionicons name={icon} size={20} color={colors.solid} />
+            </View>
 
             <Text style={[styles.label, destructive && styles.destructive]} numberOfLines={1}>
                 {label}
@@ -63,7 +86,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing.lg,
-        paddingVertical: spacing.lg,
+        paddingVertical: spacing.md,
     },
     divider: {
         borderBottomWidth: hairline,
@@ -72,8 +95,12 @@ const styles = StyleSheet.create({
     pressed: {
         opacity: 0.55,
     },
-    icon: {
-        width: 24,
+    iconBox: {
+        width: 36,
+        height: 36,
+        borderRadius: radius.md,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     label: {
         ...type.body,

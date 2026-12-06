@@ -1,6 +1,7 @@
 // components/explore/ExploreHeader.tsx
 import { LocationIndicator } from '@common/LocationIndicator';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -24,7 +25,12 @@ export const ExploreHeader: React.FC<ExploreHeaderProps> = ({
                 style={styles.backgroundImage}
                 blurRadius={2}
             />
-            <View style={styles.overlay} />
+            <LinearGradient
+                colors={['rgba(91, 33, 182, 0.78)', 'rgba(192, 38, 211, 0.6)']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.overlay}
+            />
             
             <View style={styles.headerContent}>
                 <View style={styles.topRow}>
@@ -62,7 +68,6 @@ const styles = StyleSheet.create({
     },
     overlay: {
         ...StyleSheet.absoluteFill,
-        backgroundColor: 'rgba(0, 61, 122, 0.7)',
     },
     headerContent: {
         flex: 1,

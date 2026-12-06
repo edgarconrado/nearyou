@@ -189,7 +189,7 @@ export default function MyFavoritesScreen() {
 }
 
 const styles = StyleSheet.create({
-    screen: { flex: 1, backgroundColor: palette.white },
+    screen: { flex: 1, backgroundColor: palette.canvas },
     center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 
     header: {

@@ -280,7 +280,7 @@ export default function ExploreScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: palette.white,
+    backgroundColor: palette.canvas,
   },
   mainContent: {
     flex: 1,

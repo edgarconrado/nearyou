@@ -17,6 +17,8 @@ export interface FavoriteWithBusiness extends Favorite {
     state: string | null;
     average_rating: number | null;
     total_reviews: number | null;
+    /** Para que el asistente aprenda qué categorías te gustan. */
+    category_id: string | null;
   } | null;
 }
 
@@ -58,7 +60,8 @@ export class FavoritesService {
             city,
             state,
             average_rating,
-            total_reviews
+            total_reviews,
+            category_id
           )
         `)
         .eq('user_id', userId)

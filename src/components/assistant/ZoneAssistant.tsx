@@ -1,28 +1,40 @@
 // components/assistant/ZoneAssistant.tsx
 //
-// Asistente flotante de la zona: un pin animado que, en un globo de diálogo,
-// va soltando sugerencias basadas en dónde está el usuario, la hora y lo que
-// hay en la zona (cercanía, ofertas, abierto ahora, mejor valorados…).
+// Asistente flotante de la zona: Chicho, que en un globo de diálogo va soltando
+// sugerencias basadas en dónde está el usuario, la hora, lo que hay en la zona
+// y lo que ya sabe de sus gustos (favoritos y calificaciones). Una de las
+// sugerencias ofrece armar un plan de varias paradas.
 //
 // Es autónomo: carga sus propios negocios y ofertas SIN filtros, porque los de
 // la pantalla cambian con la búsqueda y las categorías y las sugerencias no
 // deben desaparecer cuando el usuario escribe algo.
 
 import { elevation, hairline, palette, radius, spacing, type } from '@/constants/design';
+import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useUserLocation } from '@/contexts/LocationContext';
 import { useBusinesses } from '@/hooks/use-businesses';
 import { useOffers } from '@/hooks/use-offers';
+import { useTasteProfile } from '@/hooks/use-taste-profile';
 import { buildSuggestions } from '@/utils/assistant-suggestions';
+import type { Itinerary } from '@/utils/itinerary';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { AssistantMascot } from './AssistantMascot';
+import { ItineraryModal } from './ItineraryModal';
 
 /** Tiempo que se queda cada sugerencia antes de pasar a la siguiente. */
 const ADVANCE_MS = 8000;
+/**
+ * Cuántas sugerencias recorre solo antes de despedirse. Con más sugerencias
+ * (personales, plan, sesión, ubicación) un recorrido completo duraría casi un
+ * minuto; el resto queda a un toque en "Siguiente".
+ */
+const AUTO_CYCLE = 3;
 /** Pausa antes de que el asistente aparezca solo, para no tapar la carga inicial. */
 const FIRST_OPEN_DELAY_MS = 1500;
 
@@ -44,17 +56,26 @@ export const ZoneAssistant: React.FC<ZoneAssistantProps> = ({
 }) => {
     const { t } = useLanguage();
     const { location, requestPermission } = useUserLocation();
+    const { isSignedIn } = useAuth();
+    const taste = useTasteProfile();
+    const router = useRouter();
 
     const { businesses, loading } = useBusinesses({ zoneId, useFull: true });
     const { offers } = useOffers({ zoneId, withBusiness: true });
 
     const suggestions = useMemo(
-        () => (zoneId ? buildSuggestions({ businesses, offers, userLocation: location }) : []),
-        [zoneId, businesses, offers, location]
+        () =>
+            zoneId
+                ? buildSuggestions({ businesses, offers, userLocation: location, taste, isSignedIn })
+                : [],
+        [zoneId, businesses, offers, location, taste, isSignedIn]
     );
 
     const [open, setOpen] = useState(false);
     const [index, setIndex] = useState(0);
+    // Se guarda el plan al abrirlo: si llega la ubicación con la hoja abierta,
+    // la lista no debe cambiar bajo los pies del usuario.
+    const [plan, setPlan] = useState<Itinerary | null>(null);
 
     // Para abrirse solo una vez por zona y no cada vez que llegan datos nuevos
     const autoOpenedFor = useRef<string | undefined>(undefined);
@@ -87,7 +108,7 @@ export const ZoneAssistant: React.FC<ZoneAssistantProps> = ({
     useEffect(() => {
         if (!open || suggestions.length === 0) return;
 
-        const isLast = safeIndex >= suggestions.length - 1;
+        const isLast = safeIndex >= Math.min(suggestions.length, AUTO_CYCLE) - 1;
         const timer = setTimeout(() => {
             if (isLast) setOpen(false);
             else setIndex(safeIndex + 1);
@@ -112,12 +133,26 @@ export const ZoneAssistant: React.FC<ZoneAssistantProps> = ({
 
     const handleBubblePress = useCallback(() => {
         if (!current) return;
-        if (current.kind === 'enableLocation') {
-            requestPermission().catch(() => { });
-        } else if (current.businessId && current.businessName) {
-            onOpenBusiness(current.businessId, current.businessName);
+
+        switch (current.kind) {
+            case 'enableLocation':
+                requestPermission().catch(() => { });
+                break;
+            case 'signIn':
+                router.push('/(auth)/sign-in');
+                break;
+            case 'plan':
+                if (current.itinerary) {
+                    setPlan(current.itinerary);
+                    setOpen(false); // la hoja toma el relevo; el globo no debe seguir contando
+                }
+                break;
+            default:
+                if (current.businessId && current.businessName) {
+                    onOpenBusiness(current.businessId, current.businessName);
+                }
         }
-    }, [current, onOpenBusiness, requestPermission]);
+    }, [current, onOpenBusiness, requestPermission, router]);
 
     // Nada que decir (cargando, sin zona o zona vacía): ni siquiera se muestra el pin
     if (loading || !current) return null;
@@ -127,8 +162,12 @@ export const ZoneAssistant: React.FC<ZoneAssistantProps> = ({
         ...current.params,
     });
 
-    const actionHint =
-        current.kind === 'enableLocation' ? t('assistant.allow') : t('assistant.viewPlace');
+    const ACTION_KEY: Partial<Record<typeof current.kind, string>> = {
+        enableLocation: 'allow',
+        signIn: 'signInAction',
+        plan: 'viewPlan',
+    };
+    const actionHint = t(`assistant.${ACTION_KEY[current.kind] ?? 'viewPlace'}`);
 
     return (
         <View style={styles.root} pointerEvents="box-none">
@@ -198,6 +237,14 @@ export const ZoneAssistant: React.FC<ZoneAssistantProps> = ({
             >
                 <AssistantMascot size={84} talkKey={open ? current.id : undefined} />
             </Pressable>
+
+            <ItineraryModal
+                visible={plan !== null}
+                itinerary={plan}
+                zoneName={zoneName}
+                onClose={() => setPlan(null)}
+                onOpenBusiness={onOpenBusiness}
+            />
         </View>
     );
 };

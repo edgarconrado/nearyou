@@ -1,5 +1,6 @@
-import { hairline, palette, radius, spacing, type } from '@/constants/design';
+import { gradients, palette, radius, spacing, tones, type } from '@/constants/design';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,7 +23,12 @@ export function Header({
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
+    <LinearGradient
+      colors={gradients.sunset}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={[styles.header, { paddingTop: insets.top + spacing.sm }]}
+    >
       <View style={styles.row}>
         {showBackButton && (
           <Pressable
@@ -32,7 +38,7 @@ export function Header({
             accessibilityLabel="Volver"
             style={styles.back}
           >
-            <Ionicons name="chevron-back" size={22} color={palette.ink} />
+            <Ionicons name="chevron-back" size={22} color={palette.white} />
           </Pressable>
         )}
 
@@ -41,24 +47,23 @@ export function Header({
           accessibilityRole="search"
           style={({ pressed }) => [styles.pill, pressed && styles.pillPressed]}
         >
-          <Ionicons name="search" size={18} color={palette.ink} />
+          <Ionicons name="search" size={18} color={tones.brand.solid} />
           <View style={styles.pillText}>
             <Text style={styles.pillTitle}>¿A dónde vas?</Text>
             <Text style={styles.pillSubtitle}>Zona · Categoría · Cerca de ti</Text>
           </View>
         </Pressable>
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: palette.white,
     paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.md,
-    borderBottomWidth: hairline,
-    borderBottomColor: palette.border,
+    paddingBottom: spacing.lg,
+    borderBottomLeftRadius: radius.xl,
+    borderBottomRightRadius: radius.xl,
   },
   row: {
     flexDirection: 'row',
@@ -77,12 +82,15 @@ const styles = StyleSheet.create({
     height: 52,
     paddingHorizontal: spacing.lg,
     borderRadius: radius.pill,
-    borderWidth: hairline,
-    borderColor: palette.border,
     backgroundColor: palette.white,
+    shadowColor: '#3B0A8A',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    elevation: 4,
   },
   pillPressed: {
-    backgroundColor: palette.surface,
+    backgroundColor: palette.canvas,
   },
   pillText: {
     flex: 1,

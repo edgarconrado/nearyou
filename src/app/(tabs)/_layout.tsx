@@ -28,7 +28,7 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: palette.white,
           borderTopWidth: hairline,
-          borderTopColor: palette.border,
+          borderTopColor: palette.canvasDeep,
           elevation: 0,
         },
         tabBarLabelStyle: {

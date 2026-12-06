@@ -1,5 +1,5 @@
 // components/explore/FiltersSection.tsx
-import { hairline, palette, spacing, type } from '@/constants/design';
+import { hairline, palette, radius, spacing, toneAt, type } from '@/constants/design';
 import { useCategories } from '@/hooks/use-categories';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
@@ -13,6 +13,7 @@ interface FiltersSectionProps {
 type ChipProps = {
   label: string;
   icon?: string;
+  index: number;
   active: boolean;
   onPress: () => void;
 };
@@ -21,7 +22,9 @@ type ChipProps = {
  * Categorías al estilo Airbnb: icono + etiqueta en columna, sin fondo,
  * y la selección se marca con un subrayado grueso. Nada de píldoras de color.
  */
-function CategoryChip({ label, icon, active, onPress }: ChipProps) {
+function CategoryChip({ label, icon, index, active, onPress }: ChipProps) {
+  const tone = toneAt(index);
+
   return (
     <Pressable
       onPress={onPress}
@@ -30,16 +33,26 @@ function CategoryChip({ label, icon, active, onPress }: ChipProps) {
       style={({ pressed }) => [styles.chip, pressed && styles.chipPressed]}
     >
       {!!icon && (
-        <Ionicons
-          name={icon as any}
-          size={22}
-          color={active ? palette.ink : palette.muted}
-        />
+        <View
+          style={[
+            styles.iconBubble,
+            { backgroundColor: active ? tone.solid : tone.soft },
+          ]}
+        >
+          <Ionicons
+            name={icon as any}
+            size={20}
+            color={active ? palette.white : tone.solid}
+          />
+        </View>
       )}
-      <Text style={[styles.chipLabel, active && styles.chipLabelActive]} numberOfLines={1}>
+      <Text
+        style={[styles.chipLabel, active && { color: tone.ink }]}
+        numberOfLines={1}
+      >
         {label}
       </Text>
-      <View style={[styles.underline, active && styles.underlineActive]} />
+      <View style={[styles.underline, active && { backgroundColor: tone.solid }]} />
     </Pressable>
   );
 }
@@ -59,14 +72,16 @@ export function FiltersSection({ selectedFilter, onFilterChange }: FiltersSectio
         <CategoryChip
           label="Todos"
           icon="apps-outline"
+          index={0}
           active={selectedFilter === 'Todos'}
           onPress={() => onFilterChange('Todos')}
         />
 
         {!loading &&
-          categories.map((category) => (
+          categories.map((category, i) => (
             <CategoryChip
               key={category.id}
+              index={i + 1}
               label={category.name}
               icon={category.icon ?? 'pricetag-outline'}
               active={selectedFilter === category.name}
@@ -82,7 +97,7 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: palette.white,
     borderBottomWidth: hairline,
-    borderBottomColor: palette.border,
+    borderBottomColor: palette.borderSoft,
   },
   scroll: {
     paddingHorizontal: spacing.lg,
@@ -101,16 +116,17 @@ const styles = StyleSheet.create({
     ...type.caption,
     fontWeight: '600',
   },
-  chipLabelActive: {
-    color: palette.ink,
+  iconBubble: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   underline: {
     height: 2,
     width: '100%',
     marginTop: spacing.sm,
     backgroundColor: 'transparent',
-  },
-  underlineActive: {
-    backgroundColor: palette.ink,
   },
 });
